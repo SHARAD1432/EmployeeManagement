@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Employee</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        form { width: 400px; background: #f2f2f2; padding: 20px; border-radius: 8px; }
+        input { width: 100%; padding: 8px; margin-top: 5px; }
+        label { font-weight: bold; margin-top: 10px; display: block; }
+        button { padding: 10px 15px; cursor: pointer; margin-top: 15px; }
+        .btn-save { background: green; color: white; border: none; }
+        .btn-cancel { background: gray; color: white; border: none; margin-left: 10px; }
+    </style>
+</head>
+<body>
+<h2>Add New Employee</h2>
+
+<form th:action="@{/save}" th:object="${employee}" method="post">
+    
+    <label>Name</label>
+    <input type="text" th:field="*{name}" placeholder="Enter Name" required>
+    
+    <label>Email</label>
+    <input type="email" th:field="*{email}" placeholder="Enter Email" required>
+    
+    <label>Department</label>
+    <input type="text" th:field="*{department}" placeholder="Enter Department" required>
+    
+    <label>Salary</label>
+    <input type="number" th:field="*{salary}" placeholder="Enter Salary" required>
+
+    <button type="submit" class="btn-save">Save</button>
+    <a th:href="@{/}">
+        <button type="button" class="btn-cancel">Cancel</button>
+    </a>
+</form>
+
+</body>
+</html>
